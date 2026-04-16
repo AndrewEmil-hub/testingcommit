@@ -1,0 +1,27 @@
+---
+const { currentPage } = Astro.props;
+const navItems = [
+  { label: 'Home', href: '/', key: 'home' },
+  { label: 'About', href: '/about', key: 'about' },
+  { label: 'Projects', href: '/projects', key: 'projects' },
+];
+---
+<header class="border-b border-black/10">
+  <div class="mx-auto flex max-w-5xl items-center justify-between py-6 px-0">
+    <a href="/" class="text-base font-bold uppercase tracking-[0.25em]">Pete McPherson</a>
+    <nav class="flex gap-6 text-sm uppercase tracking-[0.25em]">
+      {navItems.map((item) => (
+        <a
+          href={item.href}
+          class={
+            item.key === currentPage
+              ? 'text-[#E10600]'
+              : 'text-black/70 transition hover:text-black'
+          }
+        >
+          {item.label}
+        </a>
+      ))}
+    </nav>
+  </div>
+</header>

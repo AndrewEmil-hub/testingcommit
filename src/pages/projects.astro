@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import NewsletterForm from '../components/NewsletterForm.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+---
+<BaseLayout title="Projects" description="Placeholder project portfolio for Pete McPherson." currentPage="projects">
+  <section class="py-12 sm:py-16">
+    <div class="max-w-3xl">
+      <p class="text-sm uppercase tracking-[0.25em] text-[#E10600]">Projects</p>
+      <h1 class="mt-6 text-4xl font-bold leading-tight tracking-[-0.03em] sm:text-5xl">Placeholder project previews for Pete McPherson.</h1>
+      <p class="mt-6 text-lg leading-8 text-black/70">A collection of placeholder cards showing the type of work Pete may present on this page.</p>
+    </div>
+  </section>
+
+  <section class="grid gap-6 md:grid-cols-2">
+    <ProjectCard title="Project One" description="Placeholder description for a project focused on design systems, business storytelling, or digital strategy." />
+    <ProjectCard title="Project Two" description="Placeholder description for a project showcasing an exploration of branded interaction and visual direction." />
+    <ProjectCard title="Project Three" description="Placeholder description for a project highlighting thoughtful UI, accessible structure, and clean execution." />
+  </section>
+
+  <section class="mt-16 rounded-none border border-black/10 bg-black/5 p-10 sm:p-12">
+    <div class="max-w-3xl">
+      <h2 class="text-3xl font-bold uppercase tracking-[0.15em]">Newsletter</h2>
+      <p class="mt-4 text-base leading-8 text-black/70">Subscribe to receive placeholder updates, notes, and new portfolio highlights.</p>
+      <NewsletterForm />
+    </div>
+  </section>
+</BaseLayout>

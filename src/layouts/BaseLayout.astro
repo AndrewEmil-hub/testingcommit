@@ -1,0 +1,26 @@
+---
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+const { title, description, currentPage } = Astro.props;
+const fullTitle = title ? `${title} | Pete McPherson` : 'Pete McPherson';
+---
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description ?? 'Placeholder portfolio for Pete McPherson.'} />
+    <link rel="preconnect" href="https://api.fontshare.com" />
+    <link href="https://api.fontshare.com/v2/css?f[]=switzer@400&f[]=khand@700&display=swap" rel="stylesheet" />
+    <link rel="icon" href="/favicon.svg" />
+  </head>
+  <body class="bg-white text-black">
+    <div class="min-h-screen">
+      <Header currentPage={currentPage} />
+      <main class="mx-auto w-full max-w-5xl px-6 pb-20 pt-16 sm:px-8">
+        <slot />
+      </main>
+    </div>
+    <Footer />
+  </body>
+</html>
